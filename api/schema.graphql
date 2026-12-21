@@ -1,0 +1,225 @@
+enum Category {
+  accessories
+  bottoms
+  dresses
+  knitwear
+  tops
+}
+
+"""How the order travels to the CRM."""
+type CrmDelivery {
+  attempts: Int!
+  crmOrderId: Int
+  lastError: String
+  state: CrmState!
+}
+
+enum CrmState {
+  failed
+  not_needed
+  retrying
+  sent
+  waiting
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+enum Garment {
+  beanie
+  cardigan
+  dress
+  hoodie
+  scarf
+  shirt
+  shorts
+  skirt
+  socks
+  sweater
+  tee
+  trousers
+}
+
+type Mutation {
+  addVariant(input: VariantInput!): Variant!
+
+  """Cancels an accepted order and restocks its items."""
+  cancelOrder(id: ID!): Order!
+  completeOrder(id: ID!): Order!
+
+  """Sends an order to the CRM again after a failure."""
+  resendToCrm(id: ID!): Order!
+  saveProduct(input: ProductInput!): Product!
+  setStock(input: StockInput!): Variant!
+  shipOrder(id: ID!, trackingNumber: String!): Order!
+}
+
+type Order {
+  cityName: String!
+  comment: String!
+  createdAt: DateTime!
+  crm: CrmDelivery!
+  history: [OrderEvent!]!
+  id: ID!
+  items: [OrderItem!]!
+  number: Int!
+  paidAt: DateTime
+  paymentMethod: PaymentMethod!
+  phone: String!
+  recipientName: String!
+  reservedUntil: DateTime
+  status: OrderStatus!
+
+  """Kopecks."""
+  total: Int!
+  trackingNumber: String
+  warehouseName: String!
+}
+
+type OrderEvent {
+  createdAt: DateTime!
+  details: String
+  id: ID!
+  type: OrderEventType!
+}
+
+enum OrderEventType {
+  accepted
+  cancelled
+  completed
+  created
+  expired
+  paid
+  paid_too_late
+  payment_failed
+  payment_mismatch
+  refunded
+  sent_to_crm
+  shipped
+}
+
+type OrderItem {
+  colorEn: String!
+  colorUk: String!
+  id: ID!
+  nameEn: String!
+  nameUk: String!
+
+  """Kopecks."""
+  price: Int!
+  quantity: Int!
+  size: String!
+  sku: String!
+}
+
+type OrderPage {
+  items: [Order!]!
+  total: Int!
+}
+
+enum OrderStatus {
+  accepted
+  cancelled
+  completed
+  expired
+  pending_payment
+  shipped
+}
+
+enum PaymentMethod {
+  card
+  cod
+}
+
+type Product {
+  active: Boolean!
+  category: Category!
+  descriptionEn: String!
+  descriptionUk: String!
+
+  """Drawing shown when there is no photo."""
+  garment: Garment!
+  id: ID!
+  nameEn: String!
+  nameUk: String!
+  photoUrl: String
+
+  """Kopecks."""
+  price: Int!
+  slug: String!
+  variants: [Variant!]!
+}
+
+input ProductInput {
+  active: Boolean!
+  category: Category!
+  descriptionEn: String!
+  descriptionUk: String!
+  garment: Garment!
+
+  """Leave out to add a product."""
+  id: ID
+  nameEn: String!
+  nameUk: String!
+  photoUrl: String
+  price: Int!
+}
+
+type Query {
+  order(id: ID!): Order!
+
+  """Newest first, 20 per page."""
+  orders(page: Int! = 1, search: String, status: OrderStatus): OrderPage!
+  product(id: ID!): Product!
+  products: [Product!]!
+  summary: Summary!
+}
+
+input StockInput {
+  """The stock on the screen: a sale in between is not overwritten."""
+  expectedStock: Int!
+  stock: Int!
+  variantId: ID!
+}
+
+type Summary {
+  """Orders the CRM has refused or could not take."""
+  crmFailed: Int!
+
+  """Variants with three pieces or fewer on sale."""
+  lowStock: Int!
+
+  """Accepted orders that still have to be shipped."""
+  toShip: Int!
+  waitingForPayment: Int!
+
+  """Accepted orders of the last 7 days, kopecks."""
+  weekRevenue: Float!
+}
+
+type Variant {
+  colorEn: String!
+  colorHex: String!
+  colorUk: String!
+  id: ID!
+
+  """Pieces held for orders that wait for payment."""
+  reserved: Int!
+  size: String!
+  sku: String!
+
+  """Pieces in the shop, held ones included."""
+  stock: Int!
+}
+
+input VariantInput {
+  colorEn: String!
+  colorHex: String!
+  colorUk: String!
+  productId: ID!
+  size: String!
+  sku: String!
+  stock: Int!
+}
