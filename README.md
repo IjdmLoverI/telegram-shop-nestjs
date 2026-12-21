@@ -9,7 +9,8 @@ the drawings are mine.
 
 ## Status: in progress
 
-**Works today**, covered by 73 unit and integration tests against a real PostgreSQL:
+**Works today**, covered by 73 unit and integration tests against a real PostgreSQL and by browser
+tests on a desktop and a phone:
 
 - catalogue, stock and orders: the last piece is sold once, even to ten people at the same time
 - payment through monobank or on delivery; unpaid orders give their items back after 30 minutes
@@ -17,13 +18,25 @@ the drawings are mine.
 - every accepted order goes to KeyCRM once, even when the CRM's answer is lost
 - the Telegram bot: order updates for the customer and new orders for the owner
 - an assistant for sizes, stock and delivery whose facts come only from the database
-- a GraphQL API for the owner
+- the storefront and the owner's admin, in Ukrainian and English, light and dark, checked at 13 window
+  sizes from 320 to 1920 px
 
 Outside services are replaced by local stand-ins, so no keys are needed. The adapters follow the
 official docs but have not yet run with real accounts.
 
-**Written, still being checked:** the storefront, the owner's admin, the Docker image and the browser
-tests. Screenshots and the one-command start will be added here once they pass.
+**Next:** screenshots here, and a check of the start from a fresh clone.
+
+## Try it
+
+You need only Docker.
+
+```
+docker compose up
+```
+
+- Shop: <http://localhost:3400>
+- Admin: <http://localhost:3400/admin>, login `owner`, password `demo`
+- What the bot and the CRM have received: <http://localhost:3400/demo>
 
 ## How it is built
 
