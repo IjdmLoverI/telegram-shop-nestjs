@@ -81,10 +81,10 @@ function Line({ line }: { line: CartLine & { quantity: number } }) {
   const tooMany = line.quantity > line.available;
   const step = 'grid size-11 place-items-center text-xl disabled:opacity-35';
   return (
-    <li className="grid grid-cols-[5.5rem_1fr] gap-4 border-b border-line py-5">
+    <li className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 border-b border-line py-5">
       <Picture product={line} color={line.color.hex} className="rounded-lg" />
       <div>
-        <div className="flex justify-between gap-3">
+        <div className="flex flex-wrap justify-between gap-x-3">
           <h2 className="leading-snug font-medium">
             <Link to={`/products/${line.slug}`} className="underline-offset-4 hover:underline">
               {line.name[language]}

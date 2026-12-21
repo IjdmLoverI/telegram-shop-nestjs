@@ -24,13 +24,13 @@ export function CatalogPage() {
     <>
       <h1 className="text-3xl tracking-tight sm:text-4xl">{t.heading}</h1>
       <p className="mt-2 text-muted">{t.intro}</p>
-      <div className="-mx-4 my-6 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:flex-wrap sm:px-0">
+      <div className="my-6 flex flex-wrap gap-2">
         {[undefined, ...used].map((category) => (
           <button
             key={category ?? 'all'}
             type="button"
             aria-pressed={category === chosen}
-            className="min-h-11 shrink-0 rounded-full border border-line bg-card px-4 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+            className="min-h-11 rounded-full border border-line bg-card px-4 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
             onClick={() => setParams(category ? { category } : {}, { replace: true })}
           >
             {category ? t.categories[category] : t.all}

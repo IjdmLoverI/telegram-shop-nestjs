@@ -41,6 +41,7 @@
     background: var(--paper);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
   }
   h1,
   h2,

@@ -60,13 +60,13 @@ export function OrdersPage({ summary }: { summary: SummaryQuery['summary'] }) {
         value={search}
         onChange={(event) => setSearch(event.target.value)}
       />
-      <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0">
+      <div className="mb-4 flex flex-wrap gap-2">
         {[undefined, ...(Object.keys(t.statuses) as OrderStatus[])].map((one) => (
           <button
             key={one ?? 'all'}
             type="button"
             aria-pressed={one === status}
-            className="min-h-11 shrink-0 rounded-full border border-line bg-card px-4 text-sm aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
+            className="min-h-11 rounded-full border border-line bg-card px-4 text-sm aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper"
             onClick={() => show({ status: one ?? '' })}
           >
             {one ? t.statuses[one] : t.all}
@@ -139,13 +139,13 @@ function Row({ order }: { order: OrderRowFragment }) {
   return (
     <Link
       to={`/orders/${order.id}`}
-      className="panel grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-1 px-4 py-3 transition-colors hover:border-ink sm:grid-cols-[4rem_10rem_1fr_9rem_7rem]"
+      className="panel grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-3 transition-colors hover:border-ink sm:grid-cols-[4rem_9rem_minmax(0,1fr)_8rem_7rem] sm:gap-x-5"
     >
       <span className="font-semibold tabular-nums">№{order.number}</span>
       <StatusLabel status={order.status} />
       <span className="order-last col-span-3 min-w-0 sm:order-none sm:col-span-1">
-        <span className="block truncate">{items}</span>
-        <span className="block truncate text-sm text-muted">
+        <span className="block">{items}</span>
+        <span className="block text-sm text-muted">
           {order.recipientName}, {order.cityName}
         </span>
       </span>

@@ -130,25 +130,31 @@ function Timeline({ order }: { order: Order }) {
   }));
   const last = steps.findLastIndex(({ at }) => at);
   return (
-    <ol className="my-8 grid grid-cols-4">
-      {steps.map(({ step, at }, index) => (
-        <li key={step} className="relative pt-7 pr-2 text-sm">
-          {index < steps.length - 1 && (
+    <ol className="my-8 sm:grid sm:grid-cols-4">
+      {steps.map(({ step, at }, index) => {
+        const isLast = index === steps.length - 1;
+        return (
+          <li
+            key={step}
+            className={`relative pl-8 text-sm sm:pt-7 sm:pr-2 sm:pl-0 ${isLast ? '' : 'pb-5 sm:pb-0'}`}
+          >
+            {!isLast && (
+              <span
+                className={`absolute top-1 left-2 h-full border-l-2 sm:top-2 sm:left-0 sm:h-auto sm:w-full sm:border-t-2 sm:border-l-0 ${index < last ? 'border-thread' : 'border-dashed border-line'}`}
+              />
+            )}
             <span
-              className={`absolute top-2 left-0 w-full border-t-2 ${index < last ? 'border-thread' : 'border-dashed border-line'}`}
+              className={`absolute top-0 left-0 size-4.5 rounded-full border-2 ${at ? 'border-thread bg-thread' : 'border-line bg-paper'}`}
             />
-          )}
-          <span
-            className={`absolute top-0 left-0 size-4.5 rounded-full border-2 ${at ? 'border-thread bg-thread' : 'border-line bg-paper'}`}
-          />
-          <span className={`block ${at ? 'font-medium' : 'text-muted'}`}>{t.steps[step]}</span>
-          {at && (
-            <time dateTime={at} className="block text-xs text-muted">
-              {time.format(new Date(at))}
-            </time>
-          )}
-        </li>
-      ))}
+            <span className={`block ${at ? 'font-medium' : 'text-muted'}`}>{t.steps[step]}</span>
+            {at && (
+              <time dateTime={at} className="block text-xs text-muted">
+                {time.format(new Date(at))}
+              </time>
+            )}
+          </li>
+        );
+      })}
     </ol>
   );
 }

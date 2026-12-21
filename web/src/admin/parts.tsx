@@ -82,7 +82,7 @@ export function TextField({
         <textarea
           id={id}
           rows={3}
-          className="field py-2.5"
+          className="field field-sizing-content py-2.5"
           value={value}
           onChange={(event) => onChange(event.target.value)}
         />

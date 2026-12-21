@@ -46,8 +46,8 @@ function Details({ order }: { order: OrderDetailsFragment }) {
       </div>
       <p className="mb-6 text-sm text-muted">{time.format(new Date(order.createdAt))}</p>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
-        <div className="grid gap-6">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="grid grid-cols-1 gap-6">
           <Actions key={order.status} order={order} />
           <section className="panel px-5 py-2">
             <ul>
@@ -91,7 +91,7 @@ function Details({ order }: { order: OrderDetailsFragment }) {
           </section>
         </div>
 
-        <div className="grid gap-6">
+        <div className="grid grid-cols-1 gap-6">
           <Crm order={order} />
           <dl className="panel grid gap-4 p-5">
             <Fact name={t.recipient}>

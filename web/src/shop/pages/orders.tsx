@@ -35,7 +35,7 @@ export function OrdersPage() {
                 </span>
               </span>
               <span className="mt-1 flex justify-between gap-4 text-sm text-muted">
-                <span className="truncate">
+                <span className="min-w-0">
                   {order.items.map((item) => item.name[language]).join(', ')}
                 </span>
                 <span className="font-medium whitespace-nowrap text-ink">{money(order.total)}</span>

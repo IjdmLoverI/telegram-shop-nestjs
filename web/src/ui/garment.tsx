@@ -43,7 +43,8 @@ const DRAWINGS: Record<GarmentName, ReactNode> = {
   shirt: (
     <>
       <path d={SLEEVED} />
-      <path d="M82 38h36l-4 12c-8 5-20 5-28 0z" {...shade} />
+      <path d="M76 36c9 10 39 10 48 0l3 9c-11 11-43 11-54 0z" />
+      <path d="M76 36c9 10 39 10 48 0l3 9c-11 11-43 11-54 0z" {...shade} />
       <path d="M100 52v120M60 96V76M140 96V76" {...seam} />
       <path d="M112 84h18v20l-9 5-9-5z" {...seam} />
       {[66, 86, 106, 126, 146].map((y) => (

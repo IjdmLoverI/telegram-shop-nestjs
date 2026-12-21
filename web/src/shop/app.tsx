@@ -67,7 +67,7 @@ export function App() {
 function DemoBar() {
   const t = useTexts();
   return (
-    <p className="flex flex-wrap items-center justify-center gap-x-4 border-b border-line px-4 py-1 text-center text-sm text-muted">
+    <aside className="flex flex-wrap items-center justify-center gap-x-4 border-b border-line px-4 py-1 text-center text-sm text-muted">
       {t.demoBar}
       <Link
         to="/demo"
@@ -81,7 +81,7 @@ function DemoBar() {
       >
         {t.adminLink}
       </a>
-    </p>
+    </aside>
   );
 }
 
