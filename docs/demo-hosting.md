@@ -11,8 +11,6 @@ TRUST_PROXY=1
 Or run the image from the `Dockerfile` on any hosting with a PostgreSQL database and set
 `DATABASE_URL` too. The app listens on `PORT` (8080 by default).
 
-**Memory:** @@MEMORY@@
-
 **Health check:** `GET /healthz` answers 200 when the app and its database work.
 
 | Variable           | Default                 |                                                        |
