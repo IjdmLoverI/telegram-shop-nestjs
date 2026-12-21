@@ -16,9 +16,9 @@ export async function addToCart(page: Page, slug: string, size?: string) {
 
 /** Fills in the delivery part of the checkout; the demo fills in the person. */
 export async function chooseBranch(page: Page, city = 'Льв', branch = '2') {
-  await page.getByLabel('Місто', { exact: true }).fill(city);
+  await page.getByRole('combobox', { name: 'Місто' }).fill(city);
   await page.getByRole('option').first().click();
-  await page.getByLabel('Відділення або поштомат').fill(branch);
+  await page.getByRole('combobox', { name: 'Відділення або поштомат' }).fill(branch);
   await page.getByRole('option', { name: `№${branch}:` }).click();
 }
 

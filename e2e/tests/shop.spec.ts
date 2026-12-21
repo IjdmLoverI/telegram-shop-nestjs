@@ -55,7 +55,7 @@ test('a declined card can be tried again, and an unpaid order can be cancelled',
 test('cash on delivery needs no payment page', async ({ page }) => {
   await addToCart(page, 'socks-krok', '40–43');
   await page.goto('/checkout');
-  await chooseBranch(page, 'Ужг', '3');
+  await chooseBranch(page, 'Ужг', '1');
   await page.getByText('При отриманні').click();
   await page.getByRole('button', { name: /Замовити на 190/ }).click();
   await expect(page.getByRole('status')).toHaveText('Збираємо');
@@ -76,7 +76,7 @@ test('the checkout says what is missing and moves there', async ({ page }) => {
 test('a city can be chosen with the keyboard alone', async ({ page }) => {
   await addToCart(page, 'beanie-tuman');
   await page.goto('/checkout');
-  const city = page.getByLabel('Місто', { exact: true });
+  const city = page.getByRole('combobox', { name: 'Місто' });
   await city.pressSequentially('Одес');
   await expect(page.getByRole('option')).toHaveCount(1);
   await city.press('Enter');

@@ -15,12 +15,15 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
+    { name: 'layout', testMatch: 'layout.spec.ts', use: devices['Desktop Chrome'] },
     {
       name: 'desktop',
+      testIgnore: 'layout.spec.ts',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 900 } },
     },
     {
       name: 'phone',
+      testIgnore: 'layout.spec.ts',
       use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } },
     },
   ],
