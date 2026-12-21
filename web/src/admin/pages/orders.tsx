@@ -141,9 +141,9 @@ function Row({ order }: { order: OrderRowFragment }) {
   return (
     <Link
       to={`/orders/${order.id}`}
-      className="panel grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-4 py-3 transition-colors hover:border-ink md:grid-cols-[5.5rem_8rem_minmax(0,1fr)_8rem_auto] md:gap-x-5"
+      className="panel grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-4 py-3 transition-colors hover:border-ink md:grid-cols-[7rem_8rem_minmax(0,1fr)_8rem_auto] md:gap-x-5"
     >
-      <span className="font-semibold tabular-nums">№{order.number}</span>
+      <span className="font-semibold whitespace-nowrap tabular-nums">№{order.number}</span>
       <span className="order-2 md:order-none">
         <StatusLabel status={order.status} />
       </span>
