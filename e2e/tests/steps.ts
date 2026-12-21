@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { type Page, expect } from '@playwright/test';
+import { type BrowserContext, type Page, expect } from '@playwright/test';
 
 /** Picks a colour or a size: the radio button itself is hidden behind its label. */
 export async function choose(page: Page, name: string) {
@@ -22,12 +22,21 @@ export async function chooseBranch(page: Page, city = 'Льв', branch = '2') {
   await page.getByRole('option', { name: `№${branch}:` }).click();
 }
 
+let ownerCookies: Awaited<ReturnType<BrowserContext['cookies']>> = [];
+
+/** Signs in through the form once; the shop allows only ten logins a minute. */
 export async function signInAsOwner(page: Page) {
+  await page.context().addCookies(ownerCookies);
   await page.goto('/admin');
-  await page.getByLabel('Логін').fill('owner');
-  await page.getByLabel('Пароль').fill('demo');
-  await page.getByRole('button', { name: 'Увійти' }).click();
-  await expect(page.getByPlaceholder('Номер, телефон або ім’я')).toBeVisible();
+  const search = page.getByPlaceholder('Номер, телефон або ім’я');
+  if (ownerCookies.length === 0) {
+    await page.getByLabel('Логін').fill('owner');
+    await page.getByLabel('Пароль').fill('demo');
+    await page.getByRole('button', { name: 'Увійти' }).click();
+    await expect(search).toBeVisible();
+    ownerCookies = await page.context().cookies();
+  }
+  await expect(search).toBeVisible();
 }
 
 /** The number from the "Замовлення №1001" heading. */

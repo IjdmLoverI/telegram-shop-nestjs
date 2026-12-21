@@ -21,6 +21,7 @@ test('the owner ships an order and the customer sees the tracking number', async
   await signInAsOwner(page);
   await page.getByPlaceholder('Номер, телефон або ім’я').fill(number);
   await page.getByRole('link', { name: new RegExp(`№${number}`) }).click();
+  expect(await orderNumber(page)).toBe(number);
   await expect(page.getByText('У CRM', { exact: true })).toBeVisible();
 
   await page.getByLabel('ТТН').fill('123');

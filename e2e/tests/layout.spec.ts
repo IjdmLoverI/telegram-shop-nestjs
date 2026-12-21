@@ -394,11 +394,12 @@ function findProblems(): string[] {
     if (box.right - box.left < 60 && box.bottom - box.top > line * 4)
       problems.add(`${nameOf(element)} is squeezed`);
   }
-  // A word may break only when it is longer than a word of a language.
+  // Only something longer than any normal word, such as a raw error, may break in the middle.
   for (const element of texts) {
     for (const node of element.childNodes) {
       if (node.nodeType !== Node.TEXT_NODE) continue;
-      for (const { 0: word, index } of (node.nodeValue ?? '').matchAll(/[\p{L}\d]{2,20}/gu)) {
+      for (const { 0: word, index } of (node.nodeValue ?? '').matchAll(/\S+/g)) {
+        if (word.length > 24 || /[-–/]/.test(word)) continue;
         const range = document.createRange();
         range.setStart(node, index);
         range.setEnd(node, index + word.length);
