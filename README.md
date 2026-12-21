@@ -1,0 +1,36 @@
+# Telegram shop on NestJS
+
+A shop that lives inside Telegram, for small Ukrainian stores: the customer picks a size and a colour,
+chooses a Nova Poshta branch, pays by card or on delivery and gets the order status in the chat. The
+owner runs it from a simple web admin, and every order lands in KeyCRM once, never twice.
+
+This is my own demo project. The shop "Veretentse", its products and its customers are made up, and
+the drawings are mine.
+
+## Status: in progress
+
+**Works today**, covered by 73 unit and integration tests against a real PostgreSQL:
+
+- catalogue, stock and orders: the last piece is sold once, even to ten people at the same time
+- payment through monobank or on delivery; unpaid orders give their items back after 30 minutes
+- Nova Poshta search for cities, branches and parcel lockers
+- every accepted order goes to KeyCRM once, even when the CRM's answer is lost
+- the Telegram bot: order updates for the customer and new orders for the owner
+- an assistant for sizes, stock and delivery whose facts come only from the database
+- a GraphQL API for the owner
+
+Outside services are replaced by local stand-ins, so no keys are needed. The adapters follow the
+official docs but have not yet run with real accounts.
+
+**Written, still being checked:** the storefront, the owner's admin, the Docker image and the browser
+tests. Screenshots and the one-command start will be added here once they pass.
+
+## How it is built
+
+NestJS 12 and TypeScript, PostgreSQL 17 with Drizzle, a GraphQL API for the admin, grammY for the bot,
+React 19 with Vite and Tailwind.
+
+[How it works](docs/how-it-works.md) explains the life of an order, payments, the "once in the CRM"
+part and the assistant.
+
+[MIT](LICENSE)
