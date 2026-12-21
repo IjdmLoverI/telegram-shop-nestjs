@@ -45,7 +45,7 @@ export function OrdersPage({ summary }: { summary: SummaryQuery['summary'] }) {
   return (
     <>
       <h1 className="sr-only">{t.orders}</h1>
-      <dl className="mb-6 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-5">
+      <dl className="mb-6 flex flex-wrap gap-x-10 gap-y-3">
         <Figure name={t.toShip} value={summary.toShip} />
         <Figure name={t.waitingForPayment} value={summary.waitingForPayment} />
         <Figure name={t.crmFailed} value={summary.crmFailed} alarm={summary.crmFailed > 0} />
@@ -120,7 +120,9 @@ function Figure({
   return (
     <div className="flex flex-col-reverse">
       <dt className="text-sm text-muted">{name}</dt>
-      <dd className={`text-2xl font-semibold tabular-nums ${alarm ? 'text-thread' : ''}`}>
+      <dd
+        className={`text-2xl font-semibold whitespace-nowrap tabular-nums ${alarm ? 'text-thread' : ''}`}
+      >
         {value}
       </dd>
     </div>
@@ -139,20 +141,22 @@ function Row({ order }: { order: OrderRowFragment }) {
   return (
     <Link
       to={`/orders/${order.id}`}
-      className="panel grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-3 transition-colors hover:border-ink sm:grid-cols-[4rem_9rem_minmax(0,1fr)_8rem_7rem] sm:gap-x-5"
+      className="panel grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-4 py-3 transition-colors hover:border-ink md:grid-cols-[5.5rem_8rem_minmax(0,1fr)_8rem_auto] md:gap-x-5"
     >
       <span className="font-semibold tabular-nums">№{order.number}</span>
-      <StatusLabel status={order.status} />
-      <span className="order-last col-span-3 min-w-0 sm:order-none sm:col-span-1">
+      <span className="order-2 md:order-none">
+        <StatusLabel status={order.status} />
+      </span>
+      <span className="order-3 col-span-2 min-w-0 md:order-none md:col-span-1">
         <span className="block">{items}</span>
         <span className="block text-sm text-muted">
           {order.recipientName}, {order.cityName}
         </span>
       </span>
-      <span className="hidden text-sm sm:block">
+      <span className="hidden text-sm md:block">
         <CrmLabel state={order.crm.state} />
       </span>
-      <span className="text-right">
+      <span className="row-span-2 text-right md:row-span-1 md:min-w-28">
         <span className="block font-semibold whitespace-nowrap">{money(order.total)}</span>
         <span className="block text-sm whitespace-nowrap text-muted">
           {order.paymentMethod === 'cod' ? t.cod : t.card}
