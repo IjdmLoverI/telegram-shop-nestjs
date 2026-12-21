@@ -95,7 +95,7 @@ function Line({ line }: { line: CartLine & { quantity: number } }) {
         <p className="mt-0.5 text-sm text-muted">
           {line.color[language]}, {line.size === 'ONE' ? t.oneSize : line.size}
         </p>
-        <div className="mt-2 flex items-center gap-4">
+        <div className="mt-2 flex flex-wrap items-center gap-x-4">
           <div
             role="group"
             aria-label={t.quantity}
