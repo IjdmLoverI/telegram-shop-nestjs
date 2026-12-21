@@ -1,0 +1,450 @@
+{
+  "settlements": [
+    {
+      "Present": "м. Київ, Київська обл.",
+      "MainDescription": "Київ",
+      "Warehouses": 13094,
+      "DeliveryCity": "8d5a980d-391c-11dd-90d9-001a92567626"
+    },
+    {
+      "Present": "м. Львів, Львівська обл.",
+      "MainDescription": "Львів",
+      "Warehouses": 3875,
+      "DeliveryCity": "db5c88f5-391c-11dd-90d9-001a92567626"
+    },
+    {
+      "Present": "м. Одеса, Одеська обл.",
+      "MainDescription": "Одеса",
+      "Warehouses": 2995,
+      "DeliveryCity": "db5c88d0-391c-11dd-90d9-001a92567626"
+    },
+    {
+      "Present": "м. Дніпро, Дніпропетровська обл.",
+      "MainDescription": "Дніпро",
+      "Warehouses": 4749,
+      "DeliveryCity": "db5c88f0-391c-11dd-90d9-001a92567626"
+    },
+    {
+      "Present": "м. Вінниця, Вінницька обл.",
+      "MainDescription": "Вінниця",
+      "Warehouses": 1663,
+      "DeliveryCity": "db5c88de-391c-11dd-90d9-001a92567626"
+    },
+    {
+      "Present": "м. Ужгород, Закарпатська обл.",
+      "MainDescription": "Ужгород",
+      "Warehouses": 343,
+      "DeliveryCity": "e221d627-391c-11dd-90d9-001a92567626"
+    }
+  ],
+  "warehouses": [
+    {
+      "Ref": "1ec09d88-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "8d5a980d-391c-11dd-90d9-001a92567626",
+      "Number": "1",
+      "Description": "Відділення №1: вул. Пирогівський шлях, 135",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "7b422fbe-e1b8-11e3-8c4a-0050568002cf",
+      "CityRef": "8d5a980d-391c-11dd-90d9-001a92567626",
+      "Number": "2",
+      "Description": "Відділення №2: вул. Богатирська, 11",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "7b422fc3-e1b8-11e3-8c4a-0050568002cf",
+      "CityRef": "8d5a980d-391c-11dd-90d9-001a92567626",
+      "Number": "3",
+      "Description": "Відділення №3 (до 30 кг на одне місце): вул. Слобожанська,13",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "7b422fc5-e1b8-11e3-8c4a-0050568002cf",
+      "CityRef": "8d5a980d-391c-11dd-90d9-001a92567626",
+      "Number": "4",
+      "Description": "Відділення №4 (до 200 кг): вул. Верховинна, 69",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "7b422fc6-e1b8-11e3-8c4a-0050568002cf",
+      "CityRef": "8d5a980d-391c-11dd-90d9-001a92567626",
+      "Number": "5",
+      "Description": "Відділення №5 (до 200 кг): вул. Федорова, 32 (м. Олімпійська)",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "1ec09d8b-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "8d5a980d-391c-11dd-90d9-001a92567626",
+      "Number": "6",
+      "Description": "Мобільне відділення №6 (до 30 кг на одне місце): вул. Миколи Василенка, 2",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "8e00619f-76b4-11eb-ac16-b8830365bd14",
+      "CityRef": "8d5a980d-391c-11dd-90d9-001a92567626",
+      "Number": "1001",
+      "Description": "Поштомат \"Нова Пошта\" №1001: вул. Сім'ї Кульженків, 31а (Біля паркану, ближче до садочка)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "e3464775-81bd-11eb-ae86-b8830365bd14",
+      "CityRef": "8d5a980d-391c-11dd-90d9-001a92567626",
+      "Number": "1010",
+      "Description": "Поштомат \"Нова Пошта\" №1010: пров. Політехнічний, 5, під'їзд №1 (ТІЛЬКИ ДЛЯ МЕШКАНЦІВ)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "e34e3221-81bd-11eb-ae86-b8830365bd14",
+      "CityRef": "8d5a980d-391c-11dd-90d9-001a92567626",
+      "Number": "1011",
+      "Description": "Поштомат \"Нова Пошта\" №1011: пров. Політехнічний, 5, під'їзд №2 (ТІЛЬКИ ДЛЯ МЕШКАНЦІВ)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "1ec09d2e-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88f5-391c-11dd-90d9-001a92567626",
+      "Number": "1",
+      "Description": "Відділення №1: вул. Городоцька, 359",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "39931b6c-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88f5-391c-11dd-90d9-001a92567626",
+      "Number": "2",
+      "Description": "Відділення №2: вул. Пластова, 7",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "39931b10-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88f5-391c-11dd-90d9-001a92567626",
+      "Number": "3",
+      "Description": "Відділення №3: вул. Угорська, 22 (заїзд із вул. Луганської)",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "1ec09daf-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88f5-391c-11dd-90d9-001a92567626",
+      "Number": "4",
+      "Description": "Відділення №4: Трускавецька, 15 (с.Сокільники, вул. Львівська бічна,11)",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "16922806-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88f5-391c-11dd-90d9-001a92567626",
+      "Number": "5",
+      "Description": "Відділення №5 (до 30 кг): вул. Данилишина, 6 (БЦ \"The Office\")",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "16922858-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88f5-391c-11dd-90d9-001a92567626",
+      "Number": "6",
+      "Description": "Відділення №6 (до 10 кг): вул. Сихівська, 8",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "901dddf6-9057-11eb-85ca-b8830365bd14",
+      "CityRef": "db5c88f5-391c-11dd-90d9-001a92567626",
+      "Number": "1414",
+      "Description": "Поштомат \"Нова Пошта\" №1414: вул. Назарука, 1, під’їзд №1 (ТІЛЬКИ ДЛЯ МЕШКАНЦІВ)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "9024ab4a-9057-11eb-85ca-b8830365bd14",
+      "CityRef": "db5c88f5-391c-11dd-90d9-001a92567626",
+      "Number": "1415",
+      "Description": "Поштомат \"Нова Пошта\" №1415: вул. Струмок, 9, під’їзд №1 (ТІЛЬКИ ДЛЯ МЕШКАНЦІВ)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "902abf77-9057-11eb-85ca-b8830365bd14",
+      "CityRef": "db5c88f5-391c-11dd-90d9-001a92567626",
+      "Number": "1416",
+      "Description": "Поштомат \"Нова Пошта\" №1416: вул. Струмок, 9, під’їзд №2 (ТІЛЬКИ ДЛЯ МЕШКАНЦІВ)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "7b422fc4-e1b8-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88d0-391c-11dd-90d9-001a92567626",
+      "Number": "2",
+      "Description": "Відділення №2: вул. Базова, 16 (Промринок, 7 км)",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "169227dc-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88d0-391c-11dd-90d9-001a92567626",
+      "Number": "3",
+      "Description": "Відділення №3: вул. Дальницька, 23/4",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "1ec09d63-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88d0-391c-11dd-90d9-001a92567626",
+      "Number": "4",
+      "Description": "Відділення №4: вул. Євгена Чикаленка, 86",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "40498333-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88d0-391c-11dd-90d9-001a92567626",
+      "Number": "5",
+      "Description": "Відділення №5 (до 30 кг на одне місце): вул. Академіка Філатова, 24",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "40498334-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88d0-391c-11dd-90d9-001a92567626",
+      "Number": "6",
+      "Description": "Відділення №6: вул. вул. Героїв оборони Одеси, 82/4",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "8e94118c-8cbb-11eb-9797-b8830365bd14",
+      "CityRef": "db5c88d0-391c-11dd-90d9-001a92567626",
+      "Number": "1347",
+      "Description": "Поштомат \"Нова Пошта\" №1347: вул. Проценка, 50, корпус 1, під'їзд №2 (ТІЛЬКИ ДЛЯ МЕШКАНЦІВ)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "8e9d4568-8cbb-11eb-9797-b8830365bd14",
+      "CityRef": "db5c88d0-391c-11dd-90d9-001a92567626",
+      "Number": "1379",
+      "Description": "Поштомат \"Нова Пошта\" №1379: вул. Шота Руставелі, 9, під’їзд №1 (ТІЛЬКИ ДЛЯ МЕШКАНЦІВ)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "b337d064-8cbb-11eb-9797-b8830365bd14",
+      "CityRef": "db5c88d0-391c-11dd-90d9-001a92567626",
+      "Number": "1380",
+      "Description": "Поштомат \"Нова Пошта\" №1380: вул. Шота Руставелі, 9, під’їзд №2 (ТІЛЬКИ ДЛЯ МЕШКАНЦІВ)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "0d545f59-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88f0-391c-11dd-90d9-001a92567626",
+      "Number": "1",
+      "Description": "Відділення №1: вул. Повітряна, 2",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "7b422fbd-e1b8-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88f0-391c-11dd-90d9-001a92567626",
+      "Number": "2",
+      "Description": "Відділення №2: просп. Богдана Хмельницького, 31Д",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "7b422fc2-e1b8-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88f0-391c-11dd-90d9-001a92567626",
+      "Number": "3",
+      "Description": "Відділення №3 (до 200 кг): вул. Яскрава, 1",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "16922894-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88f0-391c-11dd-90d9-001a92567626",
+      "Number": "4",
+      "Description": "Відділення №4: пл. Старомостова, 1Б",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "47402ebc-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88f0-391c-11dd-90d9-001a92567626",
+      "Number": "5",
+      "Description": "Відділення №5: вул. Чорних Запорожців, 38 (с. Дороге, провул. Тютіна, 15а)",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "e77cce16-87c1-11eb-b05e-b8830365bd14",
+      "CityRef": "db5c88f0-391c-11dd-90d9-001a92567626",
+      "Number": "1266",
+      "Description": "Поштомат \"Нова Пошта\" №1266: вул. Робоча, 152, під'їзд №4 (ТІЛЬКИ ДЛЯ МЕШКАНЦІВ)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "2f30e538-87c2-11eb-b05e-b8830365bd14",
+      "CityRef": "db5c88f0-391c-11dd-90d9-001a92567626",
+      "Number": "1267",
+      "Description": "Поштомат \"Нова Пошта\" №1267: вул. Робоча, 152, під'їзд №5 (ТІЛЬКИ ДЛЯ МЕШКАНЦІВ)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "2f3741b0-87c2-11eb-b05e-b8830365bd14",
+      "CityRef": "db5c88f0-391c-11dd-90d9-001a92567626",
+      "Number": "1268",
+      "Description": "Поштомат \"Нова Пошта\" №1268: вул. Робоча, 152, під'їзд №7 (ТІЛЬКИ ДЛЯ МЕШКАНЦІВ)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "6a13a7f8-94db-11e5-a023-005056887b8d",
+      "CityRef": "db5c88de-391c-11dd-90d9-001a92567626",
+      "Number": "1",
+      "Description": "Відділення №1: вул. Якова Шепеля, 1",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "6d5731b3-94db-11e5-a023-005056887b8d",
+      "CityRef": "db5c88de-391c-11dd-90d9-001a92567626",
+      "Number": "2",
+      "Description": "Відділення №2 (до 200 кг): вул. Липовецька, 6а",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "df003d13-1cc1-11e6-971e-005056887b8d",
+      "CityRef": "db5c88de-391c-11dd-90d9-001a92567626",
+      "Number": "3",
+      "Description": "Відділення №3 (до 30 кг): вул. Соборна, 89",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "1ec09d40-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "db5c88de-391c-11dd-90d9-001a92567626",
+      "Number": "4",
+      "Description": "Відділення №4 (до 200 кг): вул. Максима Шимка, 7",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "151d232d-d3e7-11e5-8478-005056887b8d",
+      "CityRef": "db5c88de-391c-11dd-90d9-001a92567626",
+      "Number": "6",
+      "Description": "Відділення №6 (до 200 кг): вул. Соняшникова, 3",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "a7234a7a-254c-11e9-ad0d-005056b24375",
+      "CityRef": "db5c88de-391c-11dd-90d9-001a92567626",
+      "Number": "3360",
+      "Description": "Поштомат \"Нова Пошта\" №3360: вул. Келецька, 66 (аптека \"Конекс\")",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "a7234a91-254c-11e9-ad0d-005056b24375",
+      "CityRef": "db5c88de-391c-11dd-90d9-001a92567626",
+      "Number": "3361",
+      "Description": "Поштомат \"Нова Пошта\" №3361: вул. Князів Коріатовичів, 209а (Аптека)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "535da790-254d-11e9-ad0d-005056b24375",
+      "CityRef": "db5c88de-391c-11dd-90d9-001a92567626",
+      "Number": "3362",
+      "Description": "Поштомат \"Нова Пошта\" №3362: вул. Келецька, 105 (Аптека)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "1ec09d2b-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "e221d627-391c-11dd-90d9-001a92567626",
+      "Number": "1",
+      "Description": "Відділення №1: вул. Волонтерів, 16",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "4049833a-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "e221d627-391c-11dd-90d9-001a92567626",
+      "Number": "2",
+      "Description": "Відділення №2 (до 30 кг): просп. Свободи, 63",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "5a39e538-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "e221d627-391c-11dd-90d9-001a92567626",
+      "Number": "3",
+      "Description": "Відділення №3 (до 200 кг): вул. Острівна, 9А",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "5a39e560-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "e221d627-391c-11dd-90d9-001a92567626",
+      "Number": "4",
+      "Description": "Відділення №4 (до 200 кг) : вул. Капушанська, 168",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "47402ea5-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "e221d627-391c-11dd-90d9-001a92567626",
+      "Number": "5",
+      "Description": "Відділення №5 (до 200 кг): вул. Грушевського, 72а",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "01ae261f-e1c2-11e3-8c4a-0050568002cf",
+      "CityRef": "e221d627-391c-11dd-90d9-001a92567626",
+      "Number": "6",
+      "Description": "Відділення №6 (до 30 кг): вул. Івана Франка, 1д (офіс 2)",
+      "CategoryOfWarehouse": "Branch",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "55716189-121e-11eb-babe-b8830365bd14",
+      "CityRef": "e221d627-391c-11dd-90d9-001a92567626",
+      "Number": "5608",
+      "Description": "Поштомат \"Нова Пошта\" №5608: вул. Капушанська, 175а (маг. АТБ)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "70a3ebf8-2a91-11eb-8675-b8830365bd14",
+      "CityRef": "e221d627-391c-11dd-90d9-001a92567626",
+      "Number": "5731",
+      "Description": "Поштомат \"Нова Пошта\" №5731: вул. Собранецька, 160а (маг. АТБ)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    },
+    {
+      "Ref": "8b0b1b91-398e-11eb-a878-b8830365bd14",
+      "CityRef": "e221d627-391c-11dd-90d9-001a92567626",
+      "Number": "5839",
+      "Description": "Поштомат \"Нова Пошта\" №5839: вул. 8 Березня, 46 (GO Group Oil)",
+      "CategoryOfWarehouse": "Postomat",
+      "WarehouseStatus": "Working"
+    }
+  ]
+}
