@@ -141,22 +141,22 @@ function Row({ order }: { order: OrderRowFragment }) {
   return (
     <Link
       to={`/orders/${order.id}`}
-      className="panel grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-4 py-3 transition-colors hover:border-ink md:grid-cols-[7rem_8rem_minmax(0,1fr)_8rem_auto] md:gap-x-5"
+      className="panel grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-4 py-3 transition-colors hover:border-ink lg:grid-cols-[7rem_8rem_minmax(0,1fr)_8rem_auto] lg:gap-x-5"
     >
       <span className="font-semibold whitespace-nowrap tabular-nums">№{order.number}</span>
-      <span className="order-2 md:order-none">
+      <span className="order-2 lg:order-none">
         <StatusLabel status={order.status} />
       </span>
-      <span className="order-3 col-span-2 min-w-0 md:order-none md:col-span-1">
+      <span className="order-3 col-span-2 min-w-0 lg:order-none lg:col-span-1">
         <span className="block">{items}</span>
         <span className="block text-sm text-muted">
           {order.recipientName}, {order.cityName}
         </span>
       </span>
-      <span className="hidden text-sm md:block">
+      <span className="hidden text-sm lg:block">
         <CrmLabel state={order.crm.state} />
       </span>
-      <span className="row-span-2 text-right md:row-span-1 md:min-w-28">
+      <span className="row-span-2 text-right lg:row-span-1 lg:min-w-28">
         <span className="block font-semibold whitespace-nowrap">{money(order.total)}</span>
         <span className="block text-sm whitespace-nowrap text-muted">
           {order.paymentMethod === 'cod' ? t.cod : t.card}
