@@ -6,8 +6,7 @@
   "scripts": {
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "codegen": "graphql-codegen",
-    "test": "vitest run"
+    "codegen": "graphql-codegen"
   },
   "dependencies": {
     "@fontsource-variable/geologica": "^5.3.1",

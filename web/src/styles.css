@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geologica/index.css';
+
+@theme {
+  --font-sans: 'Geologica Variable', system-ui, sans-serif;
+  --color-*: initial;
+  --color-white: #fff;
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-thread: var(--thread);
+  --color-button: var(--button);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+}
+
+/* Undyed flax grey, ink, and one thread dyed with madder that runs through the shop. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f3f5f4, #151a22);
+  --card: light-dark(#ffffff, #1e2530);
+  --ink: light-dark(#1c2430, #eef1f4);
+  --muted: light-dark(#566070, #a7b1be);
+  --line: light-dark(#d6dcdf, #36404e);
+  --thread: light-dark(#a8323a, #ee8388);
+  --button: light-dark(#a8323a, #b83e45);
+  --good: light-dark(#37652f, #9ccb8d);
+  --warn: light-dark(#875100, #ecbc6b);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  button,
+  [role='button'],
+  label:has(input[type='radio']) {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--thread);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .button {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-button px-5 text-center font-semibold text-white transition-[filter] hover:brightness-110 disabled:opacity-50;
+  }
+  .button-quiet {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-card px-4 text-center font-medium transition-colors hover:border-ink disabled:opacity-50;
+  }
+  .field {
+    @apply min-h-12 w-full rounded-lg border border-line bg-card px-3.5 text-base placeholder:text-muted aria-invalid:border-thread;
+  }
+  .panel {
+    @apply rounded-xl border border-line bg-card;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
