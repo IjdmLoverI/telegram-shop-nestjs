@@ -1,0 +1,75 @@
+# All checks with nothing but Docker:
+#   docker compose -f compose.test.yml run --rm checks   lint, types, unit and integration tests
+#   docker compose -f compose.test.yml run --rm e2e      browser tests against the demo
+#   docker compose -f compose.test.yml down -v           clean up
+name: telegram-shop-test
+
+services:
+  checks:
+    image: node:26-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+      - modules:/app/node_modules
+      - api-modules:/app/api/node_modules
+      - web-modules:/app/web/node_modules
+      - e2e-modules:/app/e2e/node_modules
+    environment:
+      TEST_DATABASE_URL: postgres://postgres:postgres@db:5432/postgres
+    command: sh -c "npm ci && npm run lint && npm run typecheck && npm test"
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 2g
+
+  e2e:
+    image: mcr.microsoft.com/playwright:v1.60.0-noble
+    working_dir: /app
+    volumes:
+      - .:/app
+      - browser-modules:/app/node_modules
+      - browser-e2e-modules:/app/e2e/node_modules
+    environment:
+      CI: 'true'
+      SHOP_URL: http://localhost:8080
+    command: sh -c "npm ci --workspace e2e --include-workspace-root=false && npm test -w e2e"
+    # Shares the network of the app, so the shop, its payment page and webhooks have one address.
+    network_mode: service:app
+    depends_on:
+      app:
+        condition: service_healthy
+    init: true
+    ipc: host
+    mem_limit: 2500m
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/postgres
+      DEMO_MODE: 'true'
+      PUBLIC_URL: http://localhost:8080
+    depends_on:
+      db:
+        condition: service_healthy
+    init: true
+    mem_limit: 512m
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres
+    tmpfs: /var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -h 127.0.0.1']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    mem_limit: 512m
+
+volumes:
+  modules:
+  api-modules:
+  web-modules:
+  e2e-modules:
+  browser-modules:
+  browser-e2e-modules:
