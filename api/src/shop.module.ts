@@ -25,7 +25,7 @@ import { TelegramBot } from './telegram/telegram-bot.js';
 import { TelegramController } from './telegram/telegram.controller.js';
 
 @Module({
-  imports: [DbModule, ThrottlerModule.forRoot([{ limit: 240, ttl: 60_000 }])],
+  imports: [DbModule, ThrottlerModule.forRoot([{ limit: 600, ttl: 60_000 }])],
   controllers: [
     HealthController,
     SessionsController,

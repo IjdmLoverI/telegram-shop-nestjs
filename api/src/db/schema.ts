@@ -281,3 +281,8 @@ export const assistantUsage = pgTable('assistant_usage', {
   day: date().primaryKey(),
   questions: integer().notNull().default(0),
 });
+
+/** One row: whether this database belongs to a demo or to a real shop. */
+export const databaseKind = pgTable('database_kind', {
+  kind: text({ enum: ['demo', 'shop'] }).primaryKey(),
+});

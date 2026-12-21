@@ -7,6 +7,7 @@ import helmet from 'helmet';
 import { AppModule } from './app.module.js';
 import { Config } from './config.js';
 import { DB, type Database } from './db/db.js';
+import { databaseKind } from './db/schema.js';
 import { webFiles } from './web-files.js';
 
 const MIGRATIONS = fileURLToPath(new URL('../migrations', import.meta.url));
@@ -21,7 +22,14 @@ export async function createApp(
     { ...options, rawBody: true },
   );
   const config = app.get(Config);
-  await migrate(app.get<Database>(DB), { migrationsFolder: MIGRATIONS });
+  const db = app.get<Database>(DB);
+  try {
+    await migrate(db, { migrationsFolder: MIGRATIONS });
+    await claimDatabase(db, config.demo ? 'demo' : 'shop');
+  } catch (error) {
+    await app.close();
+    throw error;
+  }
 
   app.set('trust proxy', config.trustProxy);
   app.disable('x-powered-by');
@@ -47,4 +55,16 @@ export async function createApp(
   );
   app.use(webFiles(WEB));
   return app;
+}
+
+/** The demo wipes its data on a timer, so it must never run on the database of a real shop. */
+async function claimDatabase(db: Database, kind: 'demo' | 'shop'): Promise<void> {
+  const [existing] = await db.select().from(databaseKind);
+  if (!existing) {
+    await db.insert(databaseKind).values({ kind });
+  } else if (existing.kind !== kind) {
+    throw new Error(
+      `This database belongs to a ${existing.kind === 'demo' ? 'demo' : 'real shop'}, but DEMO_MODE is ${kind === 'demo'}. Use another database.`,
+    );
+  }
 }

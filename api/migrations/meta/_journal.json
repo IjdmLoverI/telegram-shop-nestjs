@@ -15,6 +15,13 @@
       "when": 1797870091378,
       "tag": "0001_size_chart",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797871461340,
+      "tag": "0002_database_kind",
+      "breakpoints": true
     }
   ]
 }

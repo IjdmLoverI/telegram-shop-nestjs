@@ -26,7 +26,6 @@ export async function startShop(env: Record<string, string> = {}) {
   databaseUrl.pathname = `/${name}`;
   Object.assign(process.env, {
     DEMO_MODE: 'true',
-    ASSISTANT: 'demo',
     PORT: String(port),
     DATABASE_URL: databaseUrl.href,
     PUBLIC_URL: `http://127.0.0.1:${port}`,

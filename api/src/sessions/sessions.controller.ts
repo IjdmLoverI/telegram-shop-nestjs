@@ -31,7 +31,7 @@ export class SessionsController {
 
   @Post('session')
   @HttpCode(200)
-  @Throttle({ default: { limit: 20, ttl: 60_000 } })
+  @Throttle({ default: { limit: 60, ttl: 60_000 } })
   open(@Body(new Parse(openSchema)) body: z.infer<typeof openSchema>) {
     return this.sessions.open(body.initData, body.language);
   }

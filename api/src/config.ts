@@ -27,7 +27,7 @@ const envSchema = z.object({
   KEYCRM_SOURCE_ID: z.coerce.number().int().positive().optional(),
   KEYCRM_DELIVERY_SERVICE_ID: z.coerce.number().int().positive().optional(),
   NOVA_POSHTA_API_KEY: z.string().default(''),
-  ASSISTANT: z.enum(['off', 'demo', 'claude']).default('off'),
+  ASSISTANT: z.enum(['off', 'claude']).optional(),
   ASSISTANT_MODEL: z.string().default('claude-opus-5-5'),
   ASSISTANT_DAILY_LIMIT: z.coerce.number().int().positive().default(200),
   ANTHROPIC_API_KEY: secret(10).optional(),
@@ -134,7 +134,7 @@ export class Config {
       ? { url: `${self}/demo-services/nova-poshta`, key: '' }
       : { url: 'https://api.novaposhta.ua/v2.0/json/', key: env.NOVA_POSHTA_API_KEY };
     this.assistant = {
-      mode: this.demo && env.ASSISTANT === 'claude' ? 'demo' : env.ASSISTANT,
+      mode: this.demo && env.ASSISTANT !== 'off' ? 'demo' : (env.ASSISTANT ?? 'off'),
       model: env.ASSISTANT_MODEL,
       dailyLimit: env.ASSISTANT_DAILY_LIMIT,
       apiKey: env.ANTHROPIC_API_KEY,
