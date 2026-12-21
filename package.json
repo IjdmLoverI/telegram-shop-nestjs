@@ -1,0 +1,28 @@
+{
+  "name": "telegram-shop-nestjs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Telegram shop for small Ukrainian stores: Mini App storefront, Nova Poshta, monobank, KeyCRM and an owner's admin.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "workspaces": ["api", "web", "e2e"],
+  "scripts": {
+    "build": "npm run build -w web && npm run build -w api",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "npm run typecheck -w api && npm run typecheck -w web && npm run typecheck -w e2e",
+    "test": "npm test -w api && npm test -w web",
+    "codegen": "npm run schema -w api && npm run codegen -w web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}
