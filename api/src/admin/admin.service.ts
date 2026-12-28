@@ -18,6 +18,7 @@ import type { CrmDeliveryType, ProductInput, StockInput, VariantInput } from './
 
 const text = (max: number) => z.string().trim().min(1).max(max);
 const productRules = z.object({
+  id: z.uuid().optional(),
   nameUk: text(80),
   nameEn: text(80),
   descriptionUk: text(1000),
@@ -31,6 +32,7 @@ const productRules = z.object({
 /** Nova Poshta's waybill number. */
 const trackingRules = z.object({ trackingNumber: z.string().regex(/^\d{14}$/) });
 const variantRules = z.object({
+  productId: z.uuid(),
   sku: z
     .string()
     .trim()
@@ -41,6 +43,8 @@ const variantRules = z.object({
   colorHex: z.string().regex(/^#[0-9a-f]{6}$/i),
   stock: z.number().int().min(0).max(100_000),
 });
+
+const stockRules = variantRules.pick({ stock: true }).extend({ variantId: z.uuid() });
 
 type AdminErrorCode =
   'INVALID' | 'NOT_FOUND' | 'STOCK_CHANGED' | 'STOCK_HELD' | 'SKU_TAKEN' | 'DEMO';
@@ -128,7 +132,7 @@ export class AdminService {
         row.orderId,
         {
           state:
-            row.status === null
+            row.status === null || (row.status === 'done' && row.crmOrderId === null)
               ? 'not_needed'
               : row.crmOrderId !== null
                 ? 'sent'
@@ -193,16 +197,21 @@ export class AdminService {
   }
 
   async saveProduct(input: ProductInput) {
+    const { id, ...fields } = checked(productRules, {
+      ...input,
+      id: input.id || undefined,
+      photoUrl: input.photoUrl || null,
+    });
     const values = {
-      ...checked(productRules, { ...input, photoUrl: input.photoUrl || null }),
+      ...fields,
       category: input.category,
       garment: input.garment,
       active: input.active,
     };
     // Anyone can sign in to the public demo, so it must not show strangers' pictures.
     if (this.config.demo && values.photoUrl) throw adminError('DEMO');
-    const [saved] = input.id
-      ? await this.db.update(products).set(values).where(eq(products.id, input.id)).returning()
+    const [saved] = id
+      ? await this.db.update(products).set(values).where(eq(products.id, id)).returning()
       : await this.db
           .insert(products)
           .values({
@@ -217,12 +226,11 @@ export class AdminService {
 
   async addVariant(input: VariantInput) {
     const values = checked(variantRules, input);
-    const product = await this.product(input.productId);
+    await this.product(values.productId);
     const [added] = await this.db
       .insert(variants)
       .values({
         ...values,
-        productId: product.id,
         position: sql`(select coalesce(max(position), 0) + 1 from ${variants})`,
       })
       .onConflictDoNothing()
@@ -232,7 +240,7 @@ export class AdminService {
   }
 
   async setStock({ variantId, stock, expectedStock }: StockInput) {
-    checked(variantRules.pick({ stock: true }), { stock });
+    checked(stockRules, { variantId, stock });
     const [variant] = await this.db
       .update(variants)
       .set({ stock })

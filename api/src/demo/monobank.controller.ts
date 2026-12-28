@@ -12,14 +12,31 @@ import {
   Post,
   Query,
   Res,
+  UseGuards,
 } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import type { Response } from 'express';
+import { z } from 'zod';
 import { formatMoney } from '../common/money.js';
+import { Parse } from '../common/parse.js';
+import { RateLimit } from '../common/rate-limit.js';
 import { Config } from '../config.js';
 import { type DemoInvoice, DemoState } from './demo-state.js';
 
-/** Stand-in for monobank acquiring: same paths, fields and signature as the real API. */
+const invoiceRequest = z.object({
+  amount: z.number().int().positive(),
+  ccy: z.number().int(),
+  merchantPaymInfo: z.object({ reference: z.string().max(100), destination: z.string().max(200) }),
+  redirectUrl: z.string().max(500),
+  validity: z.number().int().positive(),
+});
+
+/**
+ * Stand-in for monobank acquiring: same paths, fields and signature as the real API.
+ * Anyone can call it on a public demo, so it sends webhooks and people only to this shop.
+ */
 @Controller('demo-services/monobank')
+@UseGuards(RateLimit)
 export class DemoMonobankController {
   private readonly logger = new Logger('DemoMonobank');
 
@@ -30,24 +47,15 @@ export class DemoMonobankController {
 
   @Post('api/merchant/invoice/create')
   @HttpCode(200)
-  create(
-    @Body()
-    body: {
-      amount: number;
-      ccy: number;
-      merchantPaymInfo: { reference: string; destination: string };
-      redirectUrl: string;
-      webHookUrl: string;
-      validity: number;
-    },
-  ) {
+  @Throttle({ default: { limit: 60, ttl: 60_000 } })
+  create(@Body(new Parse(invoiceRequest)) body: z.infer<typeof invoiceRequest>) {
+    const home = `${this.config.publicUrl}/`;
     const { invoiceId } = this.state.addInvoice({
       amount: body.amount,
       ccy: body.ccy,
       reference: body.merchantPaymInfo.reference,
       destination: body.merchantPaymInfo.destination,
-      redirectUrl: body.redirectUrl,
-      webHookUrl: body.webHookUrl,
+      redirectUrl: body.redirectUrl.startsWith(home) ? body.redirectUrl : home,
       validUntil: Date.now() + body.validity * 1000,
     });
     return {
@@ -103,7 +111,7 @@ export class DemoMonobankController {
     const body = JSON.stringify(publicFields(invoice));
     const signature = createSign('SHA256').update(body).sign(this.state.keys.privateKey, 'base64');
     try {
-      await fetch(invoice.webHookUrl, {
+      await fetch(`${this.config.callbackUrl}/api/payments/monobank/webhook`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'x-sign': signature },
         body,
@@ -129,6 +137,10 @@ function publicFields(invoice: DemoInvoice) {
   };
 }
 
+function escapeHtml(text: string): string {
+  return text.replace(/[&<>"']/g, (character) => `&#${character.charCodeAt(0)};`);
+}
+
 function paymentPage(invoice: DemoInvoice): string {
   const open = invoice.status === 'created';
   return `<!doctype html>
@@ -143,7 +155,7 @@ function paymentPage(invoice: DemoInvoice): string {
 <main>
 <p class="note">Демо-оплата. Це не monobank, гроші не списуються, картка не потрібна.<br>
 <span lang="en">Demo payment. This is not monobank: no card, no money.</span></p>
-<h1>${invoice.destination}</h1>
+<h1>${escapeHtml(invoice.destination)}</h1>
 <p class="amount">${formatMoney(invoice.amount)}</p>
 ${
   open
@@ -152,7 +164,7 @@ ${
 <button name="result" value="failure" class="quiet">Відхилити / Decline</button>
 </form>`
     : `<p>Рахунок уже закрито. <span lang="en">This invoice is closed.</span></p>
-<a href="${invoice.redirectUrl}">До замовлення / Back to the order</a>`
+<a href="${escapeHtml(invoice.redirectUrl)}">До замовлення / Back to the order</a>`
 }
 </main>
 </body>

@@ -61,7 +61,7 @@ const uk = {
   keep: 'Залишити',
   crm: 'CRM',
   crmStates: {
-    not_needed: 'Ще не надсилали',
+    not_needed: 'Не надсилали',
     waiting: 'Надсилається',
     retrying: 'Повторюємо спробу',
     sent: 'У CRM',
@@ -205,7 +205,7 @@ const en: Texts = {
   keep: 'Keep it',
   crm: 'CRM',
   crmStates: {
-    not_needed: 'Not sent yet',
+    not_needed: 'Not sent',
     waiting: 'Being sent',
     retrying: 'Trying again',
     sent: 'In the CRM',

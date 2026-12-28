@@ -1,3 +1,6 @@
+import { once } from 'node:events';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { eq, sql } from 'drizzle-orm';
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { orders, variants } from '../../src/db/schema.js';
@@ -165,4 +168,43 @@ test('cancelling while the bank already has the money keeps the order', async ()
   const answer = await customer.post(`/api/orders/${order.id}/cancel`);
   expect(answer.body.code).toBe('payment_in_progress');
   expect(await read(order.id)).toMatchObject({ status: 'accepted', paid: true });
+});
+
+test('the demo bank sends webhooks and people only to this shop', async () => {
+  let visited = false;
+  const stranger = createServer((_, response) => {
+    visited = true;
+    response.end();
+  }).listen(0, '127.0.0.1');
+  await once(stranger, 'listening');
+  const elsewhere = `http://127.0.0.1:${(stranger.address() as AddressInfo).port}`;
+  const bank = `${shop.url}/demo-services/monobank`;
+  const create = (address: string) =>
+    call(`${bank}/api/merchant/invoice/create`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-forwarded-for': address },
+      body: JSON.stringify({
+        amount: 100,
+        ccy: 980,
+        merchantPaymInfo: { reference: '1', destination: '<form action="https://evil.example">' },
+        redirectUrl: `${elsewhere}/login`,
+        webHookUrl: `${elsewhere}/hook`,
+        validity: 600,
+      }),
+    });
+
+  const page = (await create('10.9.0.1')).body.pageUrl as string;
+  expect((await call(page)).body).not.toContain('<form action');
+  const answer = await fetch(page, {
+    method: 'POST',
+    redirect: 'manual',
+    body: new URLSearchParams({ result: 'success' }),
+  });
+  expect(answer.headers.get('location')).toBe(`${shop.url}/`);
+  expect((await call(page)).body).not.toContain(elsewhere);
+  expect(visited).toBe(false);
+  stranger.close();
+
+  const many = await Promise.all(Array.from({ length: 61 }, () => create('10.9.0.2')));
+  expect(many.filter(({ status }) => status === 429)).toHaveLength(1);
 });

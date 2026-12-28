@@ -11,8 +11,9 @@ Owner's admin ── GraphQL ───┘     │
 ```
 
 One process serves the API, the storefront and the admin. Background work runs in the same
-process; several copies can run side by side, because every job takes its row with
-`FOR UPDATE SKIP LOCKED`.
+process, and several copies can run side by side: the outbox takes each row with
+`FOR UPDATE SKIP LOCKED`, and the job that closes unpaid orders locks an order and checks its status
+again before it gives the items back.
 
 ## An order
 
@@ -59,6 +60,9 @@ of it:
 
 What remains: if KeyCRM took longer than the pause between attempts (30 seconds or more) to show an
 order it had accepted, a second one could appear.
+
+An order cancelled before it reached KeyCRM is not sent. One that is already there is not cancelled
+there: the admin shows its number and asks the owner to cancel it in KeyCRM by hand.
 
 Messages to Telegram go through the same table, but without step 3: after a crash in the middle a
 message can come twice.

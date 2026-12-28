@@ -8,7 +8,6 @@ export interface DemoInvoice {
   reference: string;
   destination: string;
   redirectUrl: string;
-  webHookUrl: string;
   status: 'created' | 'success' | 'failure' | 'expired';
   createdDate: string;
   modifiedDate: string;

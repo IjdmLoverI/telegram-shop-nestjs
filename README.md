@@ -7,10 +7,14 @@ owner runs it from a simple web admin, and every order lands in KeyCRM once, nev
 This is my own demo project. The shop "Veretentse", its products and its customers are made up, and
 the drawings are mine.
 
-## Status: in progress
+| Catalogue                                       | Order                                          | Owner's admin                                |
+| ----------------------------------------------- | ---------------------------------------------- | -------------------------------------------- |
+| ![Catalogue on a phone](docs/img/catalogue.png) | ![A paid order on a phone](docs/img/order.png) | ![An order in the admin](docs/img/admin.png) |
 
-**Works today**, covered by 73 unit and integration tests against a real PostgreSQL and by browser
-tests on a desktop and a phone:
+## What works
+
+Covered by 78 unit and integration tests against a real PostgreSQL and by browser tests on a desktop
+and a phone:
 
 - catalogue, stock and orders: the last piece is sold once, even to ten people at the same time
 - payment through monobank or on delivery; unpaid orders give their items back after 30 minutes
@@ -21,10 +25,12 @@ tests on a desktop and a phone:
 - the storefront and the owner's admin, in Ukrainian and English, light and dark, checked at 13 window
   sizes from 320 to 1920 px
 
-Outside services are replaced by local stand-ins, so no keys are needed. The adapters follow the
-official docs but have not yet run with real accounts.
+## What is simulated
 
-**Next:** screenshots here, and a check of the start from a fresh clone.
+In the demo, monobank, KeyCRM, Nova Poshta, Telegram and the assistant's model are replaced by local
+stand-ins, so no keys are needed and no money moves. The adapters for the real services follow the
+official docs but have not run with real accounts yet;
+[From the demo to a real shop](docs/real-shop.md) says what to check first.
 
 ## Try it
 
