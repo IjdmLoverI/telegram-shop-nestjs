@@ -96,6 +96,35 @@ test('a stock edit does not overwrite a sale or drop below what is held', async 
   expect((await setStock(20, item.available)).data.setStock.stock).toBe(20);
 });
 
+test('an id that is not a UUID is a wrong field, not a database error', async () => {
+  const product = {
+    nameUk: 'Майка',
+    nameEn: 'Tank top',
+    descriptionUk: 'Бавовна.',
+    descriptionEn: 'Cotton.',
+    category: 'tops',
+    garment: 'tee',
+    price: 45_000,
+    active: true,
+  };
+  const variant = {
+    sku: 'TT-2-M',
+    size: 'M',
+    colorUk: 'Білий',
+    colorEn: 'White',
+    colorHex: '#ffffff',
+    stock: 3,
+  };
+  const mutate = (field: string, type: string, input: object) =>
+    owner.query(`mutation($input: ${type}!) { ${field}(input: $input) { id } }`, { input });
+  const answers = [
+    await mutate('saveProduct', 'ProductInput', { ...product, id: 'nope' }),
+    await mutate('addVariant', 'VariantInput', { ...variant, productId: 'nope' }),
+    await mutate('setStock', 'StockInput', { variantId: 'nope', stock: 1, expectedStock: 1 }),
+  ];
+  expect(answers.map(codeOf)).toEqual(['INVALID', 'INVALID', 'INVALID']);
+});
+
 test('a new product appears in the shop with its price and options', async () => {
   const input = {
     nameUk: 'Майка',

@@ -63,6 +63,35 @@ test('when the CRM is down, the order waits and arrives later', async () => {
   expect(inCrm(order.number)).toHaveLength(1);
 });
 
+const crmState = '{ crm { state crmOrderId } }';
+async function cancel(orderId: string) {
+  const owner = await shop.owner();
+  await owner.query('mutation($id: ID!) { cancelOrder(id: $id) { status } }', { id: orderId });
+  return async () =>
+    (await owner.query(`query($id: ID!) { order(id: $id) ${crmState} }`, { id: orderId })).data
+      .order.crm;
+}
+
+test('an order cancelled while the CRM was down is not sent there', async () => {
+  shop.outside.crmFault = 'down';
+  const order = await acceptedOrder();
+  await until(async () => (await rowOf(order.id)).lastError, 'the failed attempt');
+  const crm = await cancel(order.id);
+  await sent(order.id);
+  expect(inCrm(order.number)).toHaveLength(0);
+  expect(await crm()).toEqual({ state: 'not_needed', crmOrderId: null });
+});
+
+test('an order cancelled after a lost answer shows its number in the CRM', async () => {
+  shop.outside.crmFault = 'lost_answer';
+  const order = await acceptedOrder();
+  await until(async () => (await rowOf(order.id)).lastError, 'the lost answer');
+  const crm = await cancel(order.id);
+  await sent(order.id);
+  expect(inCrm(order.number)).toHaveLength(1);
+  expect(await crm()).toEqual({ state: 'sent', crmOrderId: inCrm(order.number)[0]!.id });
+});
+
 test('several workers at once deliver every order once', async () => {
   const placed = await Promise.all(Array.from({ length: 6 }, acceptedOrder));
   await Promise.all(Array.from({ length: 8 }, () => shop.outbox.runOne('crm_order')));

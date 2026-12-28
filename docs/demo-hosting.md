@@ -29,6 +29,7 @@ Or run the image from the `Dockerfile` on any hosting with a PostgreSQL database
 - The admin login is public (`owner` / `demo`), so everything is wiped at the start and every six
   hours. The checkout asks people not to enter real data and is filled in with a made-up person.
 - Visitors cannot put their own picture links into the shop.
+- The stand-in bank sends webhooks and customers only to this shop, whatever address a request names.
 - Requests, orders, logins and questions are rate-limited per person or address.
 
 The database remembers whether it belongs to a demo or to a real shop, and the app does not start in

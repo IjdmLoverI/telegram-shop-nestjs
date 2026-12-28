@@ -63,14 +63,14 @@ const CACHE_SIZE = 500;
 @Injectable()
 export class NovaPoshta {
   private readonly logger = new Logger(NovaPoshta.name);
-  private readonly cache = new Map<string, { data: unknown[]; until: number }>();
+  private readonly cache = new Map<string, { data: unknown; until: number }>();
 
   constructor(@Inject(Config) private readonly config: Config) {}
 
   async cities(query: string): Promise<City[]> {
-    const data = await this.call('searchSettlements', { CityName: query, Limit: '20', Page: '1' });
+    const properties = { CityName: query, Limit: '20', Page: '1' };
     const cities = new Map<string, City>();
-    for (const found of settlementsSchema.parse(data)) {
+    for (const found of await this.call('searchSettlements', properties, settlementsSchema)) {
       if (found.Warehouses < 1 || !found.DeliveryCity || cities.has(found.DeliveryCity)) continue;
       cities.set(found.DeliveryCity, {
         ref: found.DeliveryCity,
@@ -85,22 +85,30 @@ export class NovaPoshta {
   async warehouses(cityRef: string, query: string): Promise<Warehouse[]> {
     const page = { CityRef: cityRef, Limit: '50', Page: '1' };
     const [exact, matching] = await Promise.all([
-      /^\d+$/.test(query) ? this.call('getWarehouses', { ...page, WarehouseId: query }) : [],
-      this.call('getWarehouses', query ? { ...page, FindByString: query } : page),
+      /^\d+$/.test(query) ? this.branches({ ...page, WarehouseId: query }) : [],
+      this.branches(query ? { ...page, FindByString: query } : page),
     ]);
-    const found = [...toWarehouses(exact), ...toWarehouses(matching)];
+    const found = [...exact, ...matching];
     return [...new Map(found.map((warehouse) => [warehouse.ref, warehouse])).values()];
   }
 
   /** One working branch by its reference: the browser's word is not enough. */
   async warehouse(ref: string): Promise<Warehouse | null> {
-    return toWarehouses(await this.call('getWarehouses', { Ref: ref }))[0] ?? null;
+    return (await this.branches({ Ref: ref }))[0] ?? null;
   }
 
-  private async call(method: string, properties: Record<string, string>): Promise<unknown[]> {
+  private async branches(properties: Record<string, string>): Promise<Warehouse[]> {
+    return toWarehouses(await this.call('getWarehouses', properties, warehousesSchema));
+  }
+
+  private async call<T>(
+    method: string,
+    properties: Record<string, string>,
+    schema: z.ZodType<T>,
+  ): Promise<T> {
     const key = JSON.stringify([method, properties]);
     const cached = this.cache.get(key);
-    if (cached && cached.until > Date.now()) return cached.data;
+    if (cached && cached.until > Date.now()) return cached.data as T;
 
     try {
       const answer = answerSchema.parse(
@@ -117,9 +125,10 @@ export class NovaPoshta {
         }),
       );
       if (!answer.success) throw new Error(answer.errors.join('; '));
+      const data = schema.parse(answer.data);
       if (this.cache.size >= CACHE_SIZE) this.cache.delete(this.cache.keys().next().value!);
-      this.cache.set(key, { data: answer.data, until: Date.now() + CACHE_MS });
-      return answer.data;
+      this.cache.set(key, { data, until: Date.now() + CACHE_MS });
+      return data;
     } catch (error) {
       this.logger.warn(`${method} failed: ${String(error)}`);
       throw new ShopError('delivery_unavailable', 503);
@@ -127,8 +136,8 @@ export class NovaPoshta {
   }
 }
 
-function toWarehouses(data: unknown[]): Warehouse[] {
-  return warehousesSchema.parse(data).flatMap((found) => {
+function toWarehouses(data: z.infer<typeof warehousesSchema>): Warehouse[] {
+  return data.flatMap((found) => {
     const type = TYPES[found.CategoryOfWarehouse];
     if (!type || found.WarehouseStatus !== 'Working') return [];
     return {

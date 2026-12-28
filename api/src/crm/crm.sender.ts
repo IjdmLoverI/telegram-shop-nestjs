@@ -32,6 +32,8 @@ export class CrmSender implements OutboxHandler, OnModuleInit {
     if (order.crmOrderId !== null) return;
 
     const existing = row.attempts > 1 ? await this.crm.find(order.number) : null;
+    // Cancelled while it waited here. If the CRM already has it, the owner must see its number.
+    if (existing === null && order.status === 'cancelled') return;
     const crmOrderId =
       existing ?? (await this.crm.create(order, await this.orders.items([order.id])));
     await this.db.transaction(async (tx) => {
